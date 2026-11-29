@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Order | Khareedo.pk</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../css.css">
+    <link rel="stylesheet" href="orders.css">
+</head>
+
+<body>
+
+    <canvas id="bg-particles"></canvas>
+
+    <!-- === NAVBAR START === -->
+    <header class="navbar">
+        <div class="nav-logo">
+            <a href="../index.html">
+                <h1>Khareedo<span>.pk</span></h1>
+            </a>
+        </div>
+
+        <nav class="nav-center">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="../index.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-home-alt'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../products.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-store-alt'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Products</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../offers.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bxs-hot'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Offers</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../about.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-info-circle'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">About Us</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="../contact.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-support'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Contact</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="../index.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-arrow-back'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Store</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+    <!-- === NAVBAR END === -->
+
+    <!-- === ORDER MAIN START === -->
+    <main>
+        <div class="order-wrapper">
+            <a href="../products.html" class="back-link">
+                <i class='bx bx-left-arrow-alt'></i> Back to Catalog
+            </a>
+
+            <div class="order-grid">
+
+                <!-- LEFT: DARK PRODUCT PREVIEW CARD -->
+                <div class="order-preview-card">
+                    <div class="order-media-stage has-video" id="order-media-stage">
+                        <img src="../Assets/bloodyA70.jpg" alt="Bloody A70 Gaming Mouse" id="order-product-img">
+                        <video src="../Assets/bloodyA70-exploded.mp4" muted playsinline preload="metadata" id="order-exploded-video"></video>
+
+                        <span class="order-hover-hint" id="order-hover-hint">Hover for Inside View</span>
+
+                        <button type="button" class="order-arrow order-prev" id="order-prev" aria-label="Previous version">
+                            <i class='bx bx-chevron-left'></i>
+                        </button>
+                        <button type="button" class="order-arrow order-next" id="order-next" aria-label="Next version">
+                            <i class='bx bx-chevron-right'></i>
+                        </button>
+                    </div>
+
+                    <div class="order-dots" id="order-dots">
+                        <button type="button" class="order-dot active" data-slide="0" aria-label="Plain Matte Texture"></button>
+                        <button type="button" class="order-dot" data-slide="1" aria-label="Lighting Texture"></button>
+                    </div>
+
+                    <div class="order-specs-mini">
+                        <span class="spec-pill" id="orderWarrantyPill">7-Day Check Warranty</span>
+                        <span class="spec-pill" id="orderDeliveryPill">3–4 Working Days</span>
+                        <span class="spec-pill">Z++ Verified Price</span>
+                        <span class="spec-pill">100% Original</span>
+                    </div>
+                </div>
+
+                <!-- RIGHT: ORDER FORM CARD -->
+                <div class="order-form-card">
+                    <span class="order-brand" id="order-brand-tag">A4Tech Bloody Series</span>
+                    <h1 id="order-main-title">Bloody A70 Gaming Mouse</h1>
+
+                    <div class="order-price-bar">
+                        <span class="unit-price" id="order-unit-price">PKR 4,899/- each</span>
+                        <span class="free-ship-tag" id="orderShipBadge">Free Delivery • 3–4 Working Days</span>
+                    </div>
+
+                    <form id="whatsapp-order-form">
+
+                        <!-- CART SUMMARY BOX -->
+                        <div class="form-group hidden" id="cart-checkout-summary">
+                            <label>Your Selected Cart Items (Verified Live Prices)</label>
+                            <div id="cart-items-breakdown" style="background:#FAF9F6; border:1px solid #e5e5e5; border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:8px;"></div>
+                        </div>
+
+                        <!-- DYNAMIC SINGLE PRODUCT / MULTI-VARIANT BOX -->
+                        <div class="form-group hidden" id="dynamic-sku-controls">
+                            <label>Select Quantity</label>
+                            <div style="display:flex; justify-content:space-between; align-items:center; background:#FAF9F6; border:1px solid #e5e5e5; border-radius:12px; padding:12px 16px;">
+                                <div>
+                                    <strong id="dynSkuTitle" style="display:block; font-size:14.5px;">Product</strong>
+                                    <span id="dynSkuSub" style="font-size:12px; color:#666;">SKU: KPK-ITEM</span>
+                                </div>
+                                <div class="qty-box" style="margin:0; min-width:115px;">
+                                    <button type="button" id="dynQtyDec">-</button>
+                                    <span id="dynQtyVal">1</span>
+                                    <button type="button" id="dynQtyInc">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LEGACY CONTROLS (Hidden by orders.js) -->
+                        <div id="single-product-controls"></div>
+
+                        <!-- PROMO / DISCOUNT COUPON CODE BOX -->
+                        <div class="form-group">
+                            <label for="promoCodeInput">Have a Promo / Discount Code?</label>
+                            <div style="display:flex; gap:8px;">
+                                <input type="text" id="promoCodeInput" placeholder="Enter promo code (e.g. KHAREEDO10)" style="flex:1; text-transform:uppercase;">
+                                <button type="button" id="applyPromoBtn" style="padding:0 18px; border-radius:10px; border:1px solid #000; background:#000; color:#fff; font-size:13px; font-weight:600; cursor:pointer;">Apply</button>
+                            </div>
+                            <span id="promoFeedbackMsg" style="display:block; font-size:12px; font-weight:600; margin-top:5px;"></span>
+                        </div>
+
+                        <!-- LIVE ORDER SUMMARY TOTALS -->
+                        <div class="form-row-split">
+                            <div class="form-group">
+                                <label>Total Items</label>
+                                <div class="total-display" id="total-qty-display" style="background:#FAF9F6; color:#111; border:1px solid #e5e5e5;">1 Item</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Total Payable</label>
+                                <div class="total-display" id="total-price">PKR 4,899/-</div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <div class="payment-options">
+                                <label class="pay-card active" id="pay-cod-label">
+                                    <input type="radio" name="payment" value="Cash on Delivery (COD)" checked>
+                                    <div class="pay-info">
+                                        <strong>Cash on Delivery (COD)</strong>
+                                        <span>Pay on parcel arrival</span>
+                                    </div>
+                                </label>
+
+                                <label class="pay-card" id="pay-adv-label">
+                                    <input type="radio" name="payment" value="Full Advance Payment">
+                                    <div class="pay-info">
+                                        <strong>Full Advance Payment</strong>
+                                        <span>Same-day dispatch</span>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="cod-notice" id="cod-notice-box">
+                                <i class='bx bx-info-circle'></i>
+                                <p id="codNoticeText">Cash on Delivery orders require <strong>PKR 350/- advance delivery fee</strong> confirmation when our team contacts you before dispatch (3–4 working days delivery).</p>
+                            </div>
+                        </div>
+
+                        <!-- Customer Details -->
+                        <div class="form-row-split">
+                            <div class="form-group">
+                                <label for="cust-name">Full Name *</label>
+                                <input type="text" id="cust-name" placeholder="Enter your full name" maxlength="80" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cust-phone">WhatsApp / Phone Number *</label>
+                                <input type="tel" id="cust-phone" placeholder="03XX-XXXXXXX" maxlength="16" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cust-city">City *</label>
+                            <input type="text" id="cust-city" placeholder="e.g. Lahore, Karachi, Islamabad, Sibi" maxlength="50" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cust-address">Complete Delivery Address *</label>
+                            <textarea id="cust-address" rows="3" placeholder="House #, Street, Area / Sector, Nearest Landmark" maxlength="260" required></textarea>
+                        </div>
+
+                        <button type="submit" class="whatsapp-submit-btn">
+                            <i class='bx bx-check-shield'></i>
+                            <span>Place Verified Order</span>
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+    <!-- === ORDER MAIN END === -->
+
+    <footer class="store-footer"></footer>
+
+    <script src="../physics.js"></script>
+    <script src="../store-core.js"></script>
+    <script src="orders.js"></script>
+</body>
+
+</html>

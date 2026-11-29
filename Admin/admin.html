@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Admin Portal | Khareedo.pk</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <canvas id="bg-particles"></canvas>
+
+    <!-- ============================================================
+         1. Z++ SECURED OWNER & STAFF LOGIN GATE
+    ============================================================ -->
+    <section class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="lock-badge">
+                    <i class='bx bx-shield-quarter'></i>
+                </div>
+                <h1>Khareedo<span>.pk</span></h1>
+                <p>Z++ Secured Administration &amp; Staff Portal</p>
+            </div>
+
+            <form id="adminLoginForm" class="login-form">
+                <div class="input-group">
+                    <label for="adminUsername">Owner Username <span style="font-weight:400; color:#777;">(Leave blank for Staff Key)</span></label>
+                    <div class="password-wrapper">
+                        <input type="text" id="adminUsername" placeholder="Enter owner username..." autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="adminPassword">Password / Staff Access Key</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="adminPassword" placeholder="Enter password or staff key..." required autocomplete="current-password">
+                        <button type="button" class="toggle-pass-btn" id="togglePassBtn" aria-label="Show or hide password">
+                            <i class='bx bx-show'></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="login-error" id="loginError">
+                    <i class='bx bx-error-circle'></i> <span id="loginErrorText">Incorrect credentials. Access denied.</span>
+                </p>
+
+                <button type="submit" class="login-submit-btn" id="loginSubmitBtn">
+                    <span>Unlock Dashboard</span>
+                    <i class='bx bx-right-arrow-alt'></i>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <a href="../khareedo.pk.html"><i class='bx bx-arrow-back'></i> Return to Storefront</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         2. MAIN DASHBOARD
+    ============================================================ -->
+    <div class="admin-dashboard hidden" id="adminDashboard">
+
+        <header class="admin-topbar">
+            <div class="topbar-inner">
+                <div class="topbar-left">
+                    <a href="../khareedo.pk.html" class="brand-title">Khareedo<span>.pk</span></a>
+                    <span class="portal-tag" id="activeRoleBadge">OWNER PANEL</span>
+                </div>
+
+                <div class="topbar-actions">
+                    <a href="../khareedo.pk.html" class="store-link-btn" target="_blank">
+                        <i class='bx bx-store-alt'></i>
+                        <span>View Store</span>
+                    </a>
+                    <button type="button" class="refresh-btn" id="refreshOrdersBtn" title="Refresh Data">
+                        <i class='bx bx-refresh'></i>
+                        <span>Refresh</span>
+                    </button>
+                    <button type="button" class="logout-btn" id="logoutBtn">
+                        <i class='bx bx-log-out'></i>
+                        <span>Lock</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-container">
+
+            <!-- Summary Stats Strip -->
+            <section class="stats-grid" id="statsStrip">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class='bx bx-shopping-bag'></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Orders</span>
+                        <h2 class="stat-value" id="statTotalOrders">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon pending"><i class='bx bx-phone-call'></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Pending Contact</span>
+                        <h2 class="stat-value" id="statPendingOrders">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon confirmed"><i class='bx bx-box'></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Stock Units</span>
+                        <h2 class="stat-value" id="statTotalStock">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card dark-stat" id="revenueStatCard">
+                    <div class="stat-icon"><i class='bx bx-wallet'></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Revenue (PKR)</span>
+                        <h2 class="stat-value" id="statTotalRevenue">PKR 0/-</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation Tabs -->
+            <div class="admin-tabs-bar" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px; border-bottom:1px solid rgba(0,0,0,0.08); padding-bottom:14px;">
+                <button type="button" class="card-btn admin-tab-btn" data-tab="ordersTab" style="background:#000; color:#fff; border-color:#000;">
+                    <i class='bx bx-package'></i> Orders &amp; Dispatch
+                </button>
+                <button type="button" class="card-btn admin-tab-btn" data-tab="inventoryTab">
+                    <i class='bx bx-qr-scan'></i> Inventory &amp; Variants
+                </button>
+                <button type="button" class="card-btn admin-tab-btn" data-tab="storeControlTab">
+                    <i class='bx bx-slider-alt'></i> Storefront, Categories &amp; AI Chat
+                </button>
+                <button type="button" class="card-btn admin-tab-btn owner-only-el" data-tab="promosTab">
+                    <i class='bx bxs-discount'></i> Promo Codes
+                </button>
+                <button type="button" class="card-btn admin-tab-btn" data-tab="messagesTab">
+                    <i class='bx bx-message-square-detail'></i> Buyer Messages (<span id="msgTabCount">0</span>)
+                </button>
+                <button type="button" class="card-btn admin-tab-btn owner-only-el" data-tab="paymentsTab">
+                    <i class='bx bxs-bank'></i> Payment Accounts
+                </button>
+                <button type="button" class="card-btn admin-tab-btn owner-only-el" data-tab="staffTab">
+                    <i class='bx bx-shield-quarter'></i> Z++ Security &amp; Staff
+                </button>
+            </div>
+
+            <!-- ============================================================
+                 TAB 1: ORDERS & DISPATCH MANAGEMENT
+            ============================================================ -->
+            <div id="ordersTab" class="admin-tab-panel">
+                <section class="toolbar-section">
+                    <div class="search-box">
+                        <i class='bx bx-search'></i>
+                        <input type="text" id="orderSearchInput" placeholder="Search by Order ID (KPK-...), Customer Name, Phone, or City...">
+                    </div>
+
+                    <div class="filter-controls">
+                        <select id="statusFilterSelect" aria-label="Filter by order status">
+                            <option value="all">All Statuses</option>
+                            <option value="Pending Contact">Pending Contact</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Dispatched">Dispatched</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+
+                        <button type="button" class="clear-all-btn owner-only-el" id="clearAllOrdersBtn" title="Clear all stored orders">
+                            <i class='bx bx-trash'></i>
+                            <span>Clear All</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="orders-section">
+                    <div class="section-header">
+                        <h3>Customer Orders</h3>
+                        <span class="order-count-badge" id="filteredCountText">Showing 0 orders</span>
+                    </div>
+
+                    <div class="empty-orders-state hidden" id="emptyOrdersState">
+                        <div class="empty-icon"><i class='bx bx-inbox'></i></div>
+                        <h4>No Orders Found</h4>
+                        <p>Incoming customer orders from Khareedo.pk will appear here automatically.</p>
+                    </div>
+
+                    <div class="orders-list" id="ordersList"></div>
+                </section>
+            </div>
+
+            <!-- ============================================================
+                 TAB 2: INVENTORY, MULTI-VARIANT BUILDER & QR STOCK MANAGER
+            ============================================================ -->
+            <div id="inventoryTab" class="admin-tab-panel hidden">
+                <!-- Quick QR / SKU Stock Adjuster Bar -->
+                <div class="order-item-card" style="margin-bottom: 20px; background:#000; color:#fff;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+                        <div>
+                            <span style="font-size:11px; font-weight:700; letter-spacing:1px; color:#A1A1A6;">QUICK QR / BARCODE SCANNER</span>
+                            <h3 style="font-size:18px; font-weight:700; margin-top:2px;">Instant Stock Scan &amp; Update</h3>
+                            <p style="font-size:12.5px; color:#A1A1A6;">Scan QR code with barcode scanner / mobile camera or enter SKU code below.</p>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <input type="text" id="qrScanInput" placeholder="Scan or type SKU (e.g. KPK-PS5)" style="padding:10px 14px; border-radius:8px; border:1px solid #333; background:#141414; color:#fff; font-size:13.5px; min-width:240px;">
+                            <button type="button" id="qrStockInBtn" class="card-btn" style="background:#027a48; color:#fff; border-color:#027a48;">
+                                <i class='bx bx-plus'></i> Stock In (+1)
+                            </button>
+                            <button type="button" id="qrStockOutBtn" class="card-btn" style="background:#d92d20; color:#fff; border-color:#d92d20;">
+                                <i class='bx bx-minus'></i> Stock Out (-1)
+                            </button>
+                            <button type="button" id="openCameraScanBtn" class="card-btn" style="background:#fff; color:#000; border-color:#fff;">
+                                <i class='bx bx-camera'></i> Camera Scan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="cameraScannerBox" class="hidden" style="margin-top:16px; border-top:1px solid #262629; padding-top:14px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+                        <video id="qrVideoPreview" autoplay playsinline style="width:240px; height:160px; object-fit:cover; border-radius:10px; border:2px solid #fff; background:#111;"></video>
+                        <div>
+                            <p id="cameraScanStatus" style="font-size:13px; color:#fff; font-weight:600;">Point camera at Product QR Label...</p>
+                            <button type="button" id="closeCameraScanBtn" class="card-btn" style="margin-top:10px; background:#262629; color:#fff; border-color:#444;">
+                                Close Camera
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add / Edit Product + Multi-Variant Builder Form -->
+                <div class="order-item-card" style="margin-bottom: 24px;">
+                    <h3 style="font-size:17px; font-weight:700; margin-bottom:4px;" id="productFormHeading">Add / Update Product &amp; Variants</h3>
+                    <p style="font-size:12.5px; color:#666; margin-bottom:14px;">
+                        Create one product card (e.g. <strong>PlayStation 5</strong> or <strong>iPhone 16 Pro Max</strong>) and add multiple Editions/Colors below (each with its own Price, Stock &amp; Image).
+                    </p>
+                    <form id="inventoryProductForm" style="display:flex; flex-direction:column; gap:14px;">
+                        <input type="hidden" id="editProductId">
+
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap:12px;">
+                            <input type="text" id="prodSku" placeholder="Base SKU (e.g. KPK-PS5) *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px; text-transform:uppercase;">
+                            <input type="text" id="prodBrand" placeholder="BRAND NAME (e.g. SONY) *" required oninput="this.value = this.value.toUpperCase()" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px; font-weight:700; text-transform:uppercase;">
+                            <input type="text" id="prodName" placeholder="Main Product Title (e.g. PlayStation 5) *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                            <select id="prodCategory" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px; background:#fff;"></select>
+                            <input type="text" id="prodNewCategory" placeholder="+ Or Type New Category" style="padding:10px 12px; border:1.5px solid #000; border-radius:8px; font-size:13.5px; background:#FAF9F6;">
+                            <input type="number" id="prodPrice" placeholder="Base Price (PKR) *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                            <input type="number" id="prodCost" placeholder="Cost Price (PKR - Profit calc)" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                            <input type="number" id="prodStock" placeholder="Base Stock (if no variants) *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                            <input type="file" id="prodImageFile" accept="image/*" style="padding:8px; border:1px solid #ccc; border-radius:8px; font-size:12.5px; background:#FAF9F6;">
+                            <input type="text" id="prodSpecs" placeholder="Specifications & Box Contents (Shown in Quick-View Modal)" style="grid-column: 1 / -1; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+
+                        <!-- MULTI-VARIANT (EDITIONS / COLORS) BUILDER -->
+                        <div style="background:#FAF9F6; border:1.5px dashed rgba(0,0,0,0.22); border-radius:14px; padding:16px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                                <div>
+                                    <strong style="font-size:14px; color:#000;"><i class='bx bx-layer'></i> Editions / Color Variants (Optional)</strong>
+                                    <span style="display:block; font-size:12px; color:#666;">Add variants like "PS5 Slim Digital", "PS5 Slim Disc", "PS5 Pro" or "White", "Black", "Orange".</span>
+                                </div>
+                                <button type="button" id="addVariantRowBtn" class="card-btn" style="background:#000; color:#fff; border-color:#000;">
+                                    <i class='bx bx-plus'></i> Add Edition / Color Variant
+                                </button>
+                            </div>
+                            <div id="variantRowsContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <button type="submit" class="login-submit-btn" style="margin-top:0; max-width:240px;">
+                                <i class='bx bx-save'></i> <span>Save Product</span>
+                            </button>
+                            <button type="button" id="cancelEditProductBtn" class="card-btn hidden">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Inventory Search & Smart Sort Toolbar -->
+                <div class="toolbar-section" style="margin-bottom:16px;">
+                    <div class="search-box">
+                        <i class='bx bx-search'></i>
+                        <input type="text" id="inventorySearchInput" placeholder="Search inventory by Product Name, Brand, Variant, SKU, or Category...">
+                    </div>
+                    <div class="filter-controls">
+                        <select id="inventorySortSelect" aria-label="Sort inventory">
+                            <option value="newest">Sort: Newest Added</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="stock-asc">Stock: Low to High (Restock Alert)</option>
+                            <option value="name-asc">Name: A to Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h3>Product Stock &amp; QR Labels</h3>
+                    <span class="order-count-badge" id="inventoryCountBadge">0 Products</span>
+                </div>
+                <div class="orders-list" id="inventoryList"></div>
+            </div>
+
+            <!-- ============================================================
+                 TAB 3: STOREFRONT CONTENT, CATEGORIES & AI CHATBOX Q&A
+            ============================================================ -->
+            <div id="storeControlTab" class="admin-tab-panel hidden">
+                <div class="order-item-card" style="margin-bottom: 20px;">
+                    <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class='bx bx-category'></i> Manage Store Categories</h3>
+                    <p style="font-size:13px; color:#666; margin-bottom:14px;">
+                        Create or delete any category (Smartphones, Consoles, Cars, Gaming PC, Watches, etc.). Updates Homepage &amp; Products page immediately.
+                    </p>
+                    <form id="addCategoryForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:10px; margin-bottom:18px;">
+                        <input type="text" id="catNameInput" placeholder="Category Name (e.g. Consoles, Cars) *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        <input type="text" id="catSubtitleInput" placeholder="Short Subtitle (e.g. PS5, Xbox & Gear) *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        <select id="catIconSelect" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px; background:#fff;">
+                            <option value="bx-shopping-bag">Icon: General Store</option>
+                            <option value="bx-joystick">Icon: Gaming Consoles / PS5</option>
+                            <option value="bx-mobile">Icon: Smartphone</option>
+                            <option value="bx-laptop">Icon: Laptop / PC</option>
+                            <option value="bx-car">Icon: Car / Vehicles</option>
+                            <option value="bx-watch-alt">Icon: Smartwatch</option>
+                            <option value="bx-mouse">Icon: Gaming Mouse</option>
+                            <option value="bxs-keyboard">Icon: Keyboard</option>
+                            <option value="bx-headphone">Icon: Headset / Audio</option>
+                            <option value="bx-desktop">Icon: PC Accessories</option>
+                            <option value="bx-mobile-alt">Icon: Phone Accessories</option>
+                        </select>
+                        <button type="submit" class="login-submit-btn" style="margin-top:0;">
+                            <i class='bx bx-plus-circle'></i> <span>Add Category</span>
+                        </button>
+                    </form>
+
+                    <div id="categoriesManageList" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:10px;"></div>
+                </div>
+
+                <div class="order-item-card owner-only-el" style="margin-bottom: 20px;">
+                    <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class='bx bx-store'></i> Storefront Hero, Banner &amp; Policies Control</h3>
+                    <p style="font-size:13px; color:#666; margin-bottom:14px;">
+                        Control Homepage Headlines, Top Announcement Bar, Warranty Label, COD Advance Fee, and Delivery Time.
+                    </p>
+                    <form id="storeSettingsForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+                        <div style="grid-column: 1 / -1;">
+                            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:5px;">Top Announcement Banner (Leave blank to hide)</label>
+                            <input type="text" id="storeBannerInput" placeholder="Free Nationwide Delivery Across Pakistan • 100% Original Sealed Gear" style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:5px;">Homepage Hero Headline</label>
+                            <input type="text" id="storeHeroTitleInput" placeholder="Next-Gen Tech & Pro Gaming Gear." style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:5px;">Homepage Hero Subtitle</label>
+                            <input type="text" id="storeHeroSubtitleInput" placeholder="100% authentic hardware, verified nationwide delivery..." style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:5px;">Warranty Guarantee Label</label>
+                            <input type="text" id="storeWarrantyInput" placeholder="7-Day Check & Replacement Warranty" style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:5px;">COD Advance Confirmation Fee (PKR)</label>
+                            <input type="number" id="storeCodFeeInput" placeholder="350" required style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:5px;">Delivery Time Text</label>
+                            <input type="text" id="storeDeliveryTextInput" placeholder="3 se 4 working days" required style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <button type="submit" class="login-submit-btn" style="margin-top:4px; max-width:260px;">
+                                <i class='bx bx-save'></i> <span>Save Storefront Settings</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="order-item-card owner-only-el">
+                    <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class='bx bx-bot'></i> Automated AI Support ChatBox Q&amp;A Manager</h3>
+                    <p style="font-size:13px; color:#666; margin-bottom:14px;">
+                        Add or edit pre-programmed questions &amp; answers for your public Store Assistant. Placeholders: <code>{DELIVERY}</code>, <code>{COD_FEE}</code>, <code>{WARRANTY}</code>.
+                    </p>
+                    <form id="addChatFaqForm" style="display:grid; grid-template-columns: 1fr 1.5fr auto; gap:10px; margin-bottom:16px;">
+                        <input type="text" id="faqQuestionInput" placeholder="Customer Question *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        <input type="text" id="faqAnswerInput" placeholder="Automated Answer *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        <button type="submit" class="login-submit-btn" style="margin-top:0; padding:0 18px;">
+                            <i class='bx bx-plus'></i> <span>Add Q&amp;A</span>
+                        </button>
+                    </form>
+                    <div id="chatFaqsManageList" style="display:flex; flex-direction:column; gap:8px;"></div>
+                </div>
+            </div>
+
+            <!-- ============================================================
+                 TAB 4: PROMO & COUPON CODES MANAGER (PUBLIC VS PRIVATE VIP)
+            ============================================================ -->
+            <div id="promosTab" class="admin-tab-panel hidden owner-only-el">
+                <div class="order-item-card" style="max-width: 920px;">
+                    <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class='bx bxs-discount'></i> Protected Promo &amp; VIP Coupon Manager</h3>
+                    <p style="font-size:13px; color:#666; margin-bottom:14px;">
+                        Set <strong>Private (VIP)</strong> to hide codes from the public Offers page (only people you personally message can use them). Only <strong>1 promo code</strong> is allowed per order, and Max Discount Cap prevents free-item exploits.
+                    </p>
+                    <form id="addPromoForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap:10px; margin-bottom:18px;">
+                        <div>
+                            <label style="display:block; font-size:11.5px; font-weight:600; margin-bottom:4px;">Promo Code *</label>
+                            <input type="text" id="promoCodeNameInput" placeholder="e.g. VIP500" required oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '')" style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px; font-weight:700; text-transform:uppercase;">
+                        </div>
+
+                        <div>
+                            <label style="display:block; font-size:11.5px; font-weight:600; margin-bottom:4px;">Visibility *</label>
+                            <select id="promoVisibilitySelect" style="width:100%; padding:10px 12px; border:1.5px solid #000; border-radius:8px; font-size:13.5px; font-weight:600; background:#FAF9F6;">
+                                <option value="private">Private / VIP (Hidden from Offers)</option>
+                                <option value="public">Public (Visible on Offers Page)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label style="display:block; font-size:11.5px; font-weight:600; margin-bottom:4px;">Discount Type *</label>
+                            <select id="promoTypeSelect" style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px; background:#fff;">
+                                <option value="percent">Percentage Off (%)</option>
+                                <option value="flat">Flat Amount Off (PKR)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label style="display:block; font-size:11.5px; font-weight:600; margin-bottom:4px;">Discount Value *</label>
+                            <input type="number" id="promoValueInput" placeholder="e.g. 10 or 500" min="1" required style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+
+                        <div>
+                            <label style="display:block; font-size:11.5px; font-weight:600; margin-bottom:4px;">Min Order Amount (PKR)</label>
+                            <input type="number" id="promoMinOrderInput" placeholder="0 = No minimum" min="0" value="0" style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+
+                        <div>
+                            <label style="display:block; font-size:11.5px; font-weight:600; margin-bottom:4px;">Max Discount Cap (PKR)</label>
+                            <input type="number" id="promoMaxCapInput" placeholder="0 = No cap" min="0" value="0" style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+
+                        <div>
+                            <label style="display:block; font-size:11.5px; font-weight:600; margin-bottom:4px;">Total Uses Limit</label>
+                            <input type="number" id="promoMaxUsesInput" placeholder="0 = Unlimited" min="0" value="0" style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+
+                        <div style="display:flex; align-items:center; gap:8px; padding-top:20px;">
+                            <input type="checkbox" id="promoOnePerPhoneCheck" checked style="width:17px; height:17px; accent-color:#000;">
+                            <label for="promoOnePerPhoneCheck" style="font-size:12.5px; font-weight:600; cursor:pointer;">1 Use Per Phone #</label>
+                        </div>
+
+                        <div style="grid-column: 1 / -1;">
+                            <button type="submit" class="login-submit-btn" style="margin-top:4px; max-width:240px;">
+                                <i class='bx bx-plus-circle'></i> <span>Create Protected Promo</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="promoCodesList" style="display:flex; flex-direction:column; gap:10px;"></div>
+                </div>
+            </div>
+
+            <!-- ============================================================
+                 TAB 5: VERIFIED BUYER MESSAGES
+            ============================================================ -->
+            <div id="messagesTab" class="admin-tab-panel hidden">
+                <div class="section-header">
+                    <h3>Verified Buyer Support Messages</h3>
+                    <button type="button" class="clear-all-btn owner-only-el" id="clearAllMessagesBtn">
+                        <i class='bx bx-trash'></i> Clear Messages
+                    </button>
+                </div>
+
+                <div class="empty-orders-state hidden" id="emptyMessagesState">
+                    <div class="empty-icon"><i class='bx bx-message-rounded-dots'></i></div>
+                    <h4>No Buyer Messages Yet</h4>
+                    <p>Only customers with a verified Order ID can send messages from the Contact page.</p>
+                </div>
+
+                <div class="orders-list" id="messagesList"></div>
+            </div>
+
+            <!-- ============================================================
+                 TAB 6: PAYMENT ACCOUNTS CUSTOMIZER (OWNER ONLY)
+            ============================================================ -->
+            <div id="paymentsTab" class="admin-tab-panel hidden owner-only-el">
+                <div class="order-item-card" style="max-width: 780px;">
+                    <div class="order-card-top">
+                        <div>
+                            <h3 style="font-size:18px; font-weight:700;">Store Payment Accounts</h3>
+                            <p style="font-size:13px; color:#666;">Save your account details once. Toggle which accounts to include in each WhatsApp confirmation message.</p>
+                        </div>
+                    </div>
+
+                    <form id="paymentSettingsForm" style="display:flex; flex-direction:column; gap:18px; margin-top:18px;">
+                        <div style="background:#FAF9F6; border:1px solid rgba(0,0,0,0.08); border-radius:12px; padding:16px;">
+                            <h4 style="font-size:14px; font-weight:700; margin-bottom:10px;"><i class='bx bxs-bank'></i> Bank Account Details</h4>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
+                                <input type="text" id="payBankName" placeholder="Bank Name (e.g. Meezan Bank)" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                                <input type="text" id="payBankTitle" placeholder="Account Title" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                                <input type="text" id="payBankAcc" placeholder="Account Number / IBAN" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                            </div>
+                        </div>
+
+                        <div style="background:#FAF9F6; border:1px solid rgba(0,0,0,0.08); border-radius:12px; padding:16px;">
+                            <h4 style="font-size:14px; font-weight:700; margin-bottom:10px;"><i class='bx bx-mobile-alt'></i> EasyPaisa Account</h4>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+                                <input type="text" id="payEpTitle" placeholder="EasyPaisa Account Title" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                                <input type="text" id="payEpNum" placeholder="EasyPaisa Number (03XX-XXXXXXX)" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                            </div>
+                        </div>
+
+                        <div style="background:#FAF9F6; border:1px solid rgba(0,0,0,0.08); border-radius:12px; padding:16px;">
+                            <h4 style="font-size:14px; font-weight:700; margin-bottom:10px;"><i class='bx bx-wallet-alt'></i> JazzCash Account</h4>
+                            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+                                <input type="text" id="payJcTitle" placeholder="JazzCash Account Title" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                                <input type="text" id="payJcNum" placeholder="JazzCash Number (03XX-XXXXXXX)" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="login-submit-btn" style="margin-top:4px; max-width:260px;">
+                            <i class='bx bx-save'></i>
+                            <span>Save Payment Accounts</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ============================================================
+                 TAB 7: Z++ SECURITY POLICIES, OWNER CREDENTIALS & STAFF
+            ============================================================ -->
+            <div id="staffTab" class="admin-tab-panel hidden owner-only-el">
+
+                <div class="order-item-card" style="max-width: 780px; margin-bottom:20px; border:1.5px solid #000;">
+                    <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class='bx bx-lock-alt'></i> Z++ Security &amp; Auto-Lock Rules</h3>
+                    <p style="font-size:13px; color:#666; margin-bottom:14px;">
+                        Configure brute-force login lockout protection and automatic idle session lock timer.
+                    </p>
+                    <form id="securityPolicyForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:5px;">Max Failed Login Attempts</label>
+                            <input type="number" id="secMaxAttemptsInput" min="2" max="20" value="5" required style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:5px;">Lockout Duration (Minutes)</label>
+                            <input type="number" id="secLockoutMinsInput" min="1" max="120" value="15" required style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:12px; font-weight:600; margin-bottom:5px;">Auto-Lock Idle Timer (Minutes, 0 = Off)</label>
+                            <input type="number" id="secIdleMinsInput" min="0" max="120" value="10" required style="width:100%; padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <button type="submit" class="login-submit-btn" style="margin-top:2px; max-width:260px;">
+                                <i class='bx bx-shield-check'></i> <span>Save Z++ Security Rules</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="order-item-card" style="max-width: 780px; margin-bottom:20px;">
+                    <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class='bx bx-key'></i> Owner Login Credentials (SHA-256 Encrypted)</h3>
+                    <p style="font-size:13px; color:#666; margin-bottom:14px;">
+                        Your password is stored using SHA-256 cryptographic hashing. Current password is required to update credentials.
+                    </p>
+                    <form id="ownerCredentialsForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:10px;">
+                        <input type="text" id="ownerNewUsername" placeholder="New Owner Username *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        <input type="password" id="ownerCurrentPassword" placeholder="Current Password *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        <input type="password" id="ownerNewPassword" placeholder="New Password *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        <button type="submit" class="login-submit-btn" style="margin-top:0;">
+                            <i class='bx bx-save'></i> <span>Update Credentials</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="order-item-card" style="max-width: 780px; margin-bottom:20px;">
+                    <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;">Create Staff Access Key</h3>
+                    <p style="font-size:13px; color:#666; margin-bottom:14px;">
+                        Staff members log in with their own Access Key (leaving Username blank). Revenue, Profit, Security, Promo Codes, and Delete permissions stay hidden from Staff.
+                    </p>
+                    <form id="addStaffForm" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+                        <input type="text" id="staffNameInput" placeholder="Staff Member Name *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        <select id="staffRoleSelect" style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                            <option value="Order & Dispatch Staff">Order &amp; Dispatch Staff</option>
+                            <option value="Inventory & QR Staff">Inventory &amp; QR Staff</option>
+                        </select>
+                        <input type="text" id="staffKeyInput" placeholder="Secret Access Key (e.g. staff123) *" required style="padding:10px 12px; border:1px solid #ccc; border-radius:8px; font-size:13.5px;">
+                        <button type="submit" class="login-submit-btn" style="margin-top:0;">
+                            <i class='bx bx-user-plus'></i> <span>Add Staff</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="orders-list" id="staffList"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <div class="admin-toast" id="adminToast">
+        <i class='bx bx-check-circle'></i>
+        <span id="adminToastText">Copied to clipboard!</span>
+    </div>
+
+    <script src="../physics.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

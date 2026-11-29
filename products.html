@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Buy 100% original Gaming Consoles, PS5 Controllers, Gaming Mice, Smartphones & Tech Gear in Pakistan with Cash on Delivery at Khareedo.pk">
+    <title>Products | Khareedo.pk</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css.css">
+    <style>
+        .catalog-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        .brands-sidebar {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 18px;
+            padding: 20px;
+            position: sticky;
+            top: 96px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+        .brands-sidebar-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .brands-sidebar-head h3 {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #111;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .brand-filter-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .brand-filter-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 13px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: #FAF9F6;
+            color: #111;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+        .brand-filter-btn:hover {
+            border-color: #000;
+            transform: translateX(2px);
+        }
+        .brand-filter-btn.active {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+        }
+        .brand-count-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.08);
+            color: inherit;
+        }
+        .brand-filter-btn.active .brand-count-pill {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+        .product-brand-badge {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            background: #000;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 5px;
+            margin-right: 6px;
+        }
+        @media (max-width: 900px) {
+            .catalog-layout {
+                grid-template-columns: 1fr;
+            }
+            .brands-sidebar {
+                position: static;
+            }
+            .brand-filter-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .brand-filter-btn {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-particles"></canvas>
+
+    <div class="store-announcement-bar" id="storeAnnouncementBar">
+        Free Nationwide Delivery Across Pakistan • 100% Original Sealed Gear
+    </div>
+
+    <header class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">
+                <h1>Khareedo<span>.pk</span></h1>
+            </a>
+        </div>
+
+        <nav class="nav-center">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="index.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-home-alt'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item active-page">
+                    <a href="products.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-store-alt'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Products</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="offers.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bxs-hot'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Offers</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-info-circle'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">About Us</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-support'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Contact</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="javascript:void(0)" id="search-btn">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-search'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Search</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="javascript:void(0)" id="cart-btn">
+                        <span class="nav-top-bar"></span>
+                        <div class="cart-icon-wrap">
+                            <i class='bx bx-cart'></i>
+                            <span class="cart-badge" id="cart-count">0</span>
+                        </div>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Cart</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="search-dropdown" id="search-dropdown">
+        <form action="products.html" method="get" class="search-box" id="nav-search-form">
+            <input type="search" name="search" id="search-input" placeholder="Search products, brands, categories, SKU...">
+            <button type="submit">Search</button>
+            <button type="button" id="close-search" class="close-btn"><i class='bx bx-x'></i></button>
+        </form>
+    </div>
+
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button type="button" id="close-cart" class="close-btn"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="cart-body" id="cart-body">
+            <p class="empty-cart-msg">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer hidden" id="cart-footer">
+            <div class="cart-subtotal-row">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">PKR 0/-</strong>
+            </div>
+            <p class="cart-delivery-note" id="cartDeliveryNote">3 se 4 working days Delivery Included</p>
+            <a href="Orders/orders.html?checkout=cart" class="cart-checkout-btn" id="cart-checkout-btn">Proceed to Order</a>
+        </div>
+    </aside>
+
+    <main>
+        <section class="store-section" id="categories" style="padding-bottom: 24px;">
+            <div class="section-head">
+                <span class="section-kicker">BROWSE CATALOG</span>
+                <h2>All Categories</h2>
+            </div>
+
+            <div class="categories-grid" id="dynamicCategoriesGrid" style="grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));"></div>
+        </section>
+
+        <!-- COMPACT 3-SECOND IN-STOCK SPOTLIGHT STRIP -->
+        <section class="compact-spotlight-wrap hidden" id="compactSpotlightSection">
+            <div class="compact-spotlight-card" id="compactSpotlightCard">
+                <div class="compact-spotlight-media" id="compactSpotMedia">
+                    <img src="Assets/bloodyA70.jpg" alt="Spotlight Item" id="compactSpotImg">
+                </div>
+                <div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                        <span style="background:#fff; color:#000; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; letter-spacing:0.7px;">IN-STOCK SPOTLIGHT</span>
+                        <span id="compactSpotBrand" style="font-size:11.5px; font-weight:700; color:#A1A1A6;">BRAND</span>
+                    </div>
+                    <h3 id="compactSpotTitle" style="font-size:18px; font-weight:700; color:#fff; margin-bottom:4px;">Product Title</h3>
+                    <p id="compactSpotDesc" style="font-size:12.5px; color:#A1A1A6;">Ready for nationwide delivery</p>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+                    <strong id="compactSpotPrice" style="font-size:18px; color:#fff;">PKR 0/-</strong>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <button type="button" id="compactSpotPrev" class="card-btn" style="background:#1c1c1e; color:#fff; border-color:#333; padding:6px 10px;" aria-label="Previous"><i class='bx bx-chevron-left'></i></button>
+                        <button type="button" id="compactSpotNext" class="card-btn" style="background:#1c1c1e; color:#fff; border-color:#333; padding:6px 10px;" aria-label="Next"><i class='bx bx-chevron-right'></i></button>
+                        <a href="Orders/orders.html" id="compactSpotBuyBtn" style="background:#fff; color:#000; padding:8px 16px; border-radius:999px; font-size:12.5px; font-weight:700; text-decoration:none;">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="store-section" id="products" style="padding-top: 10px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+                <div class="section-head" style="text-align:left; margin-bottom:0;">
+                    <span class="section-kicker">OFFICIAL STOREFRONT</span>
+                    <h2>Available Products</h2>
+                </div>
+
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <span id="catalogCountLabel" style="font-size:13px; color:#666; font-weight:500;">0 Items</span>
+                    <button type="button" id="resetFiltersBtn" style="padding:9px 13px; border-radius:10px; border:1px solid rgba(0,0,0,0.14); background:#fff; font-size:12.5px; font-weight:600; cursor:pointer; display:none;">
+                        Reset Filters
+                    </button>
+                    <select id="catalogSortSelect" aria-label="Sort products" style="padding:10px 14px; border-radius:10px; border:1px solid rgba(0,0,0,0.16); background:#fff; font-size:13.5px; font-weight:600; color:#111; cursor:pointer; outline:none;">
+                        <option value="default">Sort: Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="in-stock">Availability: Highest Stock First</option>
+                        <option value="name-asc">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="catalog-layout">
+                <aside class="brands-sidebar" aria-label="Filter by Brand">
+                    <div class="brands-sidebar-head">
+                        <h3><i class='bx bx-purchase-tag-alt'></i> Brands / Companies</h3>
+                    </div>
+                    <div class="brand-filter-list" id="brandFilterList"></div>
+                </aside>
+
+                <div class="products-grid" id="products-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="store-footer"></footer>
+
+    <script src="physics.js"></script>
+    <script src="store-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const INVENTORY_KEY = 'khareedo_inventory';
+            const CATEGORIES_KEY = 'khareedo_categories';
+
+            const DEFAULT_CATEGORIES = [
+                { id: 'smartphones', name: 'Smartphones', subtitle: 'Flagships & 5G Phones', icon: 'bx-mobile' },
+                { id: 'consoles', name: 'Gaming Consoles', subtitle: 'PS5, Slim & Pro', icon: 'bx-joystick' },
+                { id: 'gaming-mice', name: 'Gaming Mice', subtitle: 'Optical & Drag-Click', icon: 'bx-mouse' },
+                { id: 'keyboards', name: 'Keyboards', subtitle: 'Mechanical & RGB', icon: 'bxs-keyboard' },
+                { id: 'audio', name: 'Headsets & Audio', subtitle: '7.1 Surround Sound', icon: 'bx-headphone' },
+                { id: 'pc-accessories', name: 'PC Accessories', subtitle: 'Pads, Stands & Hubs', icon: 'bx-desktop' },
+                { id: 'phone-accessories', name: 'Phone Accessories', subtitle: 'Chargers, Coolers & Buds', icon: 'bx-mobile-alt' }
+            ];
+
+            const {
+                escapeHTML,
+                getInventory,
+                getAvailableInventory,
+                getProductTotalStock,
+                normalizeImgPath,
+                syncSearchEngineCatalog,
+                addToCart,
+                openProductQuickView
+            } = window.KhareedoStore;
+
+            let activeCategory = 'all';
+            let activeBrand = 'ALL';
+            let searchQuery = '';
+            let sortMode = 'default';
+
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('search')) {
+                searchQuery = urlParams.get('search').trim().toLowerCase();
+                const searchInput = document.getElementById('search-input');
+                if (searchInput) searchInput.value = urlParams.get('search');
+            }
+            if (urlParams.get('category')) {
+                activeCategory = urlParams.get('category').trim().toLowerCase();
+            }
+
+            let spotSlides = [];
+            let spotIdx = 0;
+            let spotTimer = null;
+
+            function renderCompactSpot(idx) {
+                const section = document.getElementById('compactSpotlightSection');
+                if (!section) return;
+
+                if (spotSlides.length === 0) {
+                    section.classList.add('hidden');
+                    return;
+                }
+                section.classList.remove('hidden');
+
+                spotIdx = (idx + spotSlides.length) % spotSlides.length;
+                const item = spotSlides[spotIdx];
+                const sku = item.sku || item.id || 'KPK-ITEM';
+                const totalStock = getProductTotalStock(item);
+                const hasVars = Array.isArray(item.variants) && item.variants.length > 0;
+                const firstVar = hasVars ? item.variants.find(v => (Number(v.stock) || 0) > 0) : null;
+                const price = firstVar ? Number(firstVar.price) : (Number(item.price) || 0);
+
+                const imgEl = document.getElementById('compactSpotImg');
+                if (imgEl) {
+                    imgEl.src = normalizeImgPath(firstVar?.img || item.img);
+                    imgEl.alt = item.name;
+                    imgEl.onerror = () => { imgEl.src = 'Assets/bloodyA70.jpg'; };
+                }
+                document.getElementById('compactSpotBrand').textContent = `${String(item.brand || 'KHAREEDO').toUpperCase()} • ${totalStock} IN STOCK`;
+                document.getElementById('compactSpotTitle').textContent = item.name;
+                document.getElementById('compactSpotDesc').textContent = hasVars
+                    ? `Editions: ${item.variants.map(v => v.name).join(' • ')}`
+                    : (item.specs || `SKU: ${sku} • Ready for Express Delivery`);
+                document.getElementById('compactSpotPrice').textContent = `PKR ${price.toLocaleString()}/-`;
+                document.getElementById('compactSpotBuyBtn').href = `Orders/orders.html?sku=${encodeURIComponent(sku)}`;
+            }
+
+            function restartSpotTimer() {
+                clearInterval(spotTimer);
+                if (spotSlides.length > 1) {
+                    spotTimer = setInterval(() => renderCompactSpot(spotIdx + 1), 3000);
+                }
+            }
+
+            function initCompactSpotSlider() {
+                const inv = [...getAvailableInventory()];
+                for (let i = inv.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [inv[i], inv[j]] = [inv[j], inv[i]];
+                }
+                spotSlides = inv;
+                renderCompactSpot(0);
+                restartSpotTimer();
+            }
+
+            document.getElementById('compactSpotPrev')?.addEventListener('click', () => {
+                renderCompactSpot(spotIdx - 1);
+                restartSpotTimer();
+            });
+            document.getElementById('compactSpotNext')?.addEventListener('click', () => {
+                renderCompactSpot(spotIdx + 1);
+                restartSpotTimer();
+            });
+            document.getElementById('compactSpotMedia')?.addEventListener('click', () => {
+                if (spotSlides[spotIdx]) openProductQuickView(spotSlides[spotIdx]);
+            });
+            const spotCard = document.getElementById('compactSpotlightCard');
+            spotCard?.addEventListener('mouseenter', () => clearInterval(spotTimer));
+            spotCard?.addEventListener('mouseleave', restartSpotTimer);
+
+            function getCategories(inventory) {
+                let list = [];
+                try {
+                    const raw = localStorage.getItem(CATEGORIES_KEY);
+                    if (raw === null) {
+                        list = [...DEFAULT_CATEGORIES];
+                    } else {
+                        const parsed = JSON.parse(raw);
+                        list = Array.isArray(parsed) && parsed.length > 0 ? [...parsed] : [...DEFAULT_CATEGORIES];
+                    }
+                } catch {
+                    list = [...DEFAULT_CATEGORIES];
+                }
+
+                (inventory || []).forEach(item => {
+                    const catId = String(item.category || '').trim().toLowerCase();
+                    if (!catId) return;
+                    if (!list.some(c => c.id === catId)) {
+                        const label = item.categoryLabel || catId.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                        list.push({
+                            id: catId,
+                            name: label,
+                            subtitle: 'Explore Collection',
+                            icon: 'bx-category-alt'
+                        });
+                    }
+                });
+
+                return list;
+            }
+
+            function normalizeBrand(item) {
+                const raw = String(item.brand || '').trim().toUpperCase();
+                return raw || 'KHAREEDO OFFICIAL';
+            }
+
+            function renderCategoriesGrid(inventory) {
+                const grid = document.getElementById('dynamicCategoriesGrid');
+                if (!grid) return;
+
+                const cats = getCategories(inventory);
+                if (activeCategory !== 'all' && !cats.some(c => c.id === activeCategory)) {
+                    activeCategory = 'all';
+                }
+
+                let html = `
+                    <button type="button" class="category-card ${activeCategory === 'all' ? 'active' : ''}" data-category="all">
+                        <i class='bx bx-grid-alt'></i>
+                        <h3>All Items</h3>
+                        <span>Complete Lineup</span>
+                    </button>
+                `;
+
+                cats.forEach(cat => {
+                    html += `
+                        <button type="button" class="category-card ${activeCategory === cat.id ? 'active' : ''}" data-category="${escapeHTML(cat.id)}">
+                            <i class='bx ${escapeHTML(cat.icon || 'bx-shopping-bag')}'></i>
+                            <h3>${escapeHTML(cat.name)}</h3>
+                            <span>${escapeHTML(cat.subtitle || 'Explore Collection')}</span>
+                        </button>
+                    `;
+                });
+
+                grid.innerHTML = html;
+
+                grid.querySelectorAll('.category-card').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeCategory = btn.dataset.category || 'all';
+                        renderProducts();
+                    });
+                });
+            }
+
+            function renderBrandSidebar(inventory) {
+                const listEl = document.getElementById('brandFilterList');
+                if (!listEl) return;
+
+                const brandCounts = {};
+                inventory.forEach(item => {
+                    const b = normalizeBrand(item);
+                    brandCounts[b] = (brandCounts[b] || 0) + 1;
+                });
+
+                const sortedBrands = Object.keys(brandCounts).sort();
+
+                if (activeBrand !== 'ALL' && !brandCounts[activeBrand]) {
+                    activeBrand = 'ALL';
+                }
+
+                let html = `
+                    <button type="button" class="brand-filter-btn ${activeBrand === 'ALL' ? 'active' : ''}" data-brand="ALL">
+                        <span>ALL BRANDS</span>
+                        <span class="brand-count-pill">${inventory.length}</span>
+                    </button>
+                `;
+
+                sortedBrands.forEach(brandName => {
+                    html += `
+                        <button type="button" class="brand-filter-btn ${activeBrand === brandName ? 'active' : ''}" data-brand="${escapeHTML(brandName)}">
+                            <span>${escapeHTML(brandName)}</span>
+                            <span class="brand-count-pill">${brandCounts[brandName]}</span>
+                        </button>
+                    `;
+                });
+
+                listEl.innerHTML = html;
+
+                listEl.querySelectorAll('.brand-filter-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeBrand = btn.dataset.brand || 'ALL';
+                        renderProducts();
+                    });
+                });
+            }
+
+            function renderProducts() {
+                const grid = document.getElementById('products-grid');
+                const countLabel = document.getElementById('catalogCountLabel');
+                const resetBtn = document.getElementById('resetFiltersBtn');
+                if (!grid) return;
+
+                syncSearchEngineCatalog(searchQuery);
+
+                const inStockInventory = getAvailableInventory();
+                const fullInventory = getInventory();
+
+                renderCategoriesGrid(inStockInventory);
+                renderBrandSidebar(inStockInventory);
+
+                let filtered = inStockInventory.filter(item => {
+                    const cat = String(item.category || '').toLowerCase();
+                    const brand = normalizeBrand(item);
+                    const matchesCat = activeCategory === 'all' || cat === activeCategory;
+                    const matchesBrand = activeBrand === 'ALL' || brand === activeBrand;
+                    const varText = (item.variants || []).map(v => v.name).join(' ');
+                    const haystack = `${item.name || ''} ${item.sku || ''} ${brand} ${cat} ${varText}`.toLowerCase();
+                    const matchesSearch = !searchQuery || haystack.includes(searchQuery);
+                    return matchesCat && matchesBrand && matchesSearch;
+                });
+
+                // If searching for a product that exists in inventory with 0 stock, show Restocking Status card
+                let restockingMatches = [];
+                if (searchQuery && filtered.length === 0) {
+                    restockingMatches = fullInventory.filter(item => {
+                        if (getProductTotalStock(item) > 0) return false;
+                        const brand = normalizeBrand(item);
+                        const varText = (item.variants || []).map(v => v.name).join(' ');
+                        const haystack = `${item.name || ''} ${item.sku || ''} ${brand} ${item.category || ''} ${varText}`.toLowerCase();
+                        return haystack.includes(searchQuery);
+                    });
+                }
+
+                filtered = [...filtered];
+                if (sortMode === 'price-asc') {
+                    filtered.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+                } else if (sortMode === 'price-desc') {
+                    filtered.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+                } else if (sortMode === 'name-asc') {
+                    filtered.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+                } else if (sortMode === 'in-stock') {
+                    filtered.sort((a, b) => getProductTotalStock(b) - getProductTotalStock(a));
+                }
+
+                if (countLabel) {
+                    countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'Product' : 'Products'}`;
+                }
+
+                if (resetBtn) {
+                    const hasFilter = activeCategory !== 'all' || activeBrand !== 'ALL' || searchQuery !== '';
+                    resetBtn.style.display = hasFilter ? 'inline-block' : 'none';
+                }
+
+                if (filtered.length === 0 && restockingMatches.length > 0) {
+                    grid.innerHTML = restockingMatches.map(item => `
+                        <article class="product-card" style="opacity:0.94;">
+                            <div class="product-img-box">
+                                <span class="product-tag muted">RESTOCKING SOON</span>
+                                <img src="${escapeHTML(normalizeImgPath(item.img))}" alt="${escapeHTML(item.name)}" onerror="this.src='Assets/bloodyA70.jpg'">
+                            </div>
+                            <div class="product-info">
+                                <div style="margin-bottom:4px;">
+                                    <span class="product-brand-badge">${escapeHTML(normalizeBrand(item))}</span>
+                                    <span class="product-cat">SKU: ${escapeHTML(item.sku || 'KPK-ITEM')}</span>
+                                </div>
+                                <h3>${escapeHTML(item.name)}</h3>
+                                <p class="product-spec">${escapeHTML(item.specs || 'Fresh stock arriving soon at Khareedo.pk.')}</p>
+                                <div class="product-price-bar">
+                                    <span class="p-price">PKR ${Number(item.price || 0).toLocaleString()}/-</span>
+                                    <span class="p-ship" style="background:#fff8eb; color:#b54708;">Restocking</span>
+                                </div>
+                                <div class="product-card-actions">
+                                    <span class="p-buy-btn disabled-btn" style="cursor:default;">Restocking — Check Back Soon</span>
+                                </div>
+                            </div>
+                        </article>
+                    `).join('');
+                    return;
+                }
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px;">
+                            <i class='bx bx-time-five' style="font-size: 36px; color: #777; margin-bottom: 10px;"></i>
+                            <h3 style="margin-bottom: 6px;">${searchQuery ? `"${escapeHTML(searchQuery)}" is Currently Restocking` : 'No available stock matches your filter'}</h3>
+                            <p style="color: #666; font-size: 14px;">New inventory added in our store updates live here automatically.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = filtered.map((item, idx) => {
+                    const totalStock = getProductTotalStock(item);
+                    const hasVars = Array.isArray(item.variants) && item.variants.length > 0;
+                    const defaultVarIdx = hasVars ? Math.max(0, item.variants.findIndex(v => (Number(v.stock) || 0) > 0)) : -1;
+                    const activeVar = hasVars ? item.variants[defaultVarIdx] : null;
+
+                    const price = activeVar ? (Number(activeVar.price) || Number(item.price) || 0) : (Number(item.price) || 0);
+                    const imgSrc = normalizeImgPath(activeVar?.img || item.img);
+                    const cat = String(item.category || '').toLowerCase();
+                    const brand = normalizeBrand(item);
+                    const sku = item.sku || item.id || 'KPK-ITEM';
+                    const tagText = totalStock <= 5 ? `ONLY ${totalStock} LEFT` : 'IN STOCK';
+                    const buyUrl = activeVar
+                        ? `Orders/orders.html?sku=${encodeURIComponent(sku)}&variant=${encodeURIComponent(activeVar.name)}`
+                        : `Orders/orders.html?sku=${encodeURIComponent(sku)}`;
+
+                    const variantPillsHtml = hasVars
+                        ? `<div class="card-variant-pills" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
+                            ${item.variants.map((v, vIdx) => `
+                                <button type="button" class="cat-var-btn" data-fidx="${idx}" data-vidx="${vIdx}" style="padding:3px 8px; border-radius:6px; font-size:11px; font-weight:600; cursor:pointer; border:1px solid ${vIdx === defaultVarIdx ? '#000' : 'rgba(0,0,0,0.16)'}; background:${vIdx === defaultVarIdx ? '#000' : '#FAF9F6'}; color:${vIdx === defaultVarIdx ? '#fff' : '#111'};">
+                                    ${escapeHTML(v.name)}
+                                </button>
+                            `).join('')}
+                           </div>`
+                        : '';
+
+                    return `
+                        <article class="product-card" data-category="${escapeHTML(cat)}" data-selected-vidx="${defaultVarIdx}">
+                            <div class="product-img-box qv-open" data-fidx="${idx}">
+                                <span class="product-tag">${escapeHTML(tagText)}</span>
+                                <img class="card-main-img" src="${escapeHTML(imgSrc)}" alt="${escapeHTML(item.name)}" onerror="this.src='Assets/bloodyA70.jpg'">
+                                <span class="quickview-hint-pill"><i class='bx bx-zoom-in'></i> Quick View</span>
+                            </div>
+                            <div class="product-info">
+                                <div style="margin-bottom:4px;">
+                                    <span class="product-brand-badge">${escapeHTML(brand)}</span>
+                                    <span class="product-cat">SKU: ${escapeHTML(sku)}</span>
+                                </div>
+                                <h3 class="qv-open" data-fidx="${idx}">${escapeHTML(item.name)}</h3>
+                                ${variantPillsHtml}
+                                <p class="product-spec">${escapeHTML(item.specs || `Ready to Ship (${totalStock} units available)`)}</p>
+                                <div class="product-price-bar">
+                                    <span class="p-price card-live-price">PKR ${price.toLocaleString()}/-</span>
+                                    <span class="p-ship">Nationwide Delivery</span>
+                                </div>
+                                <div class="product-card-actions">
+                                    <a href="${buyUrl}" class="p-buy-btn card-buy-link">Buy Now</a>
+                                    <button type="button" class="p-cart-btn add-to-cart-btn" data-fidx="${idx}" aria-label="Add to Cart">
+                                        <i class='bx bx-cart-add'></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('.cat-var-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const pIdx = Number(btn.dataset.fidx);
+                        const vIdx = Number(btn.dataset.vidx);
+                        const prod = filtered[pIdx];
+                        const variant = prod?.variants?.[vIdx];
+                        if (!variant) return;
+
+                        const card = btn.closest('.product-card');
+                        card.dataset.selectedVidx = String(vIdx);
+                        card.querySelector('.card-main-img').src = normalizeImgPath(variant.img || prod.img);
+                        card.querySelector('.card-live-price').textContent = `PKR ${Number(variant.price).toLocaleString()}/-`;
+                        card.querySelector('.card-buy-link').href = `Orders/orders.html?sku=${encodeURIComponent(prod.sku)}&variant=${encodeURIComponent(variant.name)}`;
+
+                        card.querySelectorAll('.cat-var-btn').forEach((b, idx) => {
+                            const active = idx === vIdx;
+                            b.style.background = active ? '#000' : '#FAF9F6';
+                            b.style.color = active ? '#fff' : '#111';
+                            b.style.borderColor = active ? '#000' : 'rgba(0,0,0,0.16)';
+                        });
+                    });
+                });
+
+                grid.querySelectorAll('.qv-open').forEach(el => {
+                    el.addEventListener('click', () => {
+                        const prod = filtered[Number(el.dataset.fidx)];
+                        openProductQuickView(prod);
+                    });
+                });
+
+                grid.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const pIdx = Number(btn.dataset.fidx);
+                        const prod = filtered[pIdx];
+                        if (!prod) return;
+                        const card = btn.closest('.product-card');
+                        const vIdx = Number(card?.dataset.selectedVidx ?? -1);
+                        const chosenVar = vIdx >= 0 ? prod.variants?.[vIdx] : null;
+
+                        addToCart({
+                            id: prod.id || prod.sku,
+                            sku: prod.sku,
+                            title: prod.name,
+                            variant: chosenVar ? chosenVar.name : 'Standard',
+                            price: chosenVar ? Number(chosenVar.price) : (Number(prod.price) || 0),
+                            img: normalizeImgPath(chosenVar?.img || prod.img),
+                            qty: 1
+                        });
+                    });
+                });
+            }
+
+            document.getElementById('nav-search-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                searchQuery = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+                renderProducts();
+                document.getElementById('search-dropdown')?.classList.remove('active');
+            });
+
+            document.getElementById('catalogSortSelect')?.addEventListener('change', (e) => {
+                sortMode = e.target.value;
+                renderProducts();
+            });
+
+            document.getElementById('resetFiltersBtn')?.addEventListener('click', () => {
+                activeCategory = 'all';
+                activeBrand = 'ALL';
+                searchQuery = '';
+                const sInput = document.getElementById('search-input');
+                if (sInput) sInput.value = '';
+                renderProducts();
+            });
+
+            window.addEventListener('storage', (e) => {
+                if ([INVENTORY_KEY, CATEGORIES_KEY].includes(e.key)) {
+                    initCompactSpotSlider();
+                    renderProducts();
+                }
+            });
+
+            initCompactSpotSlider();
+            renderProducts();
+        });
+    </script>
+</body>
+
+</html>

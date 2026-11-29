@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Khareedo.pk - Pakistan's Trusted Destination for Smart Technology & Pro Gear">
+    <title>Khareedo.pk | Smart Technology &amp; Pro Gear</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css.css">
+</head>
+
+<body>
+
+    <canvas id="bg-particles"></canvas>
+
+    <div class="store-announcement-bar" id="storeAnnouncementBar">
+        Free Nationwide Delivery Across Pakistan • 100% Original Sealed Gear
+    </div>
+
+    <header class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">
+                <h1>Khareedo<span>.pk</span></h1>
+            </a>
+        </div>
+
+        <nav class="nav-center">
+            <ul class="nav-list">
+                <li class="nav-item active-page">
+                    <a href="index.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-home-alt'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-store-alt'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Products</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="offers.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bxs-hot'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Offers</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-info-circle'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">About Us</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-support'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Contact</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="javascript:void(0)" id="search-btn">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-search'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Search</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="javascript:void(0)" id="cart-btn">
+                        <span class="nav-top-bar"></span>
+                        <div class="cart-icon-wrap">
+                            <i class='bx bx-cart'></i>
+                            <span class="cart-badge" id="cart-count">0</span>
+                        </div>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Cart</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="search-dropdown" id="search-dropdown">
+        <form action="products.html" method="get" class="search-box" id="nav-search-form">
+            <input type="search" name="search" id="search-input" placeholder="Search brands, products, categories, SKU...">
+            <button type="submit">Search</button>
+            <button type="button" id="close-search" class="close-btn"><i class='bx bx-x'></i></button>
+        </form>
+    </div>
+
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button type="button" id="close-cart" class="close-btn"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="cart-body" id="cart-body">
+            <p class="empty-cart-msg">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer hidden" id="cart-footer">
+            <div class="cart-subtotal-row">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">PKR 0/-</strong>
+            </div>
+            <p class="cart-delivery-note" id="cartDeliveryNote">3 se 4 working days Delivery Included</p>
+            <a href="Orders/orders.html?checkout=cart" class="cart-checkout-btn" id="cart-checkout-btn">Proceed to Order</a>
+        </div>
+    </aside>
+
+    <main>
+        <!-- === 1. DYNAMIC 3-SECOND AUTO-SLIDING HERO SHOWCASE === -->
+        <section class="hero-showcase">
+            <div class="hero-card">
+                <div class="hero-copy">
+                    <span class="hero-eyebrow"><i class='bx bxs-bolt'></i> LIVE INVENTORY STOREFRONT</span>
+                    <h1 id="dynamicHeroTitle">Next-Gen Tech &amp; Pro Gaming Gear.</h1>
+                    <p id="dynamicHeroSubtitle">100% authentic hardware, verified nationwide delivery across Pakistan, and instant order-verified support.</p>
+                    <div class="hero-cta-group">
+                        <a href="products.html" class="btn-hero-primary">
+                            <span>Explore Full Catalog</span>
+                            <i class='bx bx-right-arrow-alt'></i>
+                        </a>
+                        <a href="offers.html" class="btn-hero-secondary">
+                            <i class='bx bxs-discount'></i>
+                            <span>Active Promo Deals</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual" id="heroProductSlider">
+                    <div class="hero-slide-img-stage" id="heroSlideStage">
+                        <span class="hero-slide-badge" id="heroSlideBrandBadge">LIVE STOCK</span>
+                        <img src="Assets/bloodyA70.jpg" alt="Featured Product" id="heroSlideImg">
+                        <button type="button" class="slider-nav-btn prev" id="heroSlidePrev" aria-label="Previous product"><i class='bx bx-chevron-left'></i></button>
+                        <button type="button" class="slider-nav-btn next" id="heroSlideNext" aria-label="Next product"><i class='bx bx-chevron-right'></i></button>
+                    </div>
+
+                    <div class="hero-visual-caption">
+                        <div style="min-width:0; flex:1;">
+                            <strong id="heroSlideTitle" style="display:block; color:#fff; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Loading Available Stock...</strong>
+                            <span id="heroSlideSub" style="color:#A1A1A6; font-size:12px;">Synced live with store inventory</span>
+                        </div>
+                        <a href="products.html" id="heroSlideBuyBtn" style="background:#fff; color:#000; padding:8px 15px; border-radius:999px; font-size:12.5px; font-weight:700; text-decoration:none; white-space:nowrap;">View</a>
+                    </div>
+
+                    <div class="slider-dots-row" id="heroSliderDots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === 2. TRUST & BUYER PROTECTION STRIP === -->
+        <section class="trust-strip" aria-label="Store Guarantees">
+            <div class="trust-pill-card">
+                <i class='bx bx-check-shield'></i>
+                <div>
+                    <h4>100% Original Sealed</h4>
+                    <p>Verified authentic brand stock</p>
+                </div>
+            </div>
+            <div class="trust-pill-card">
+                <i class='bx bxs-truck'></i>
+                <div>
+                    <h4>Fast Dispatch</h4>
+                    <p id="trustDeliveryText">3 se 4 working days Nationwide</p>
+                </div>
+            </div>
+            <div class="trust-pill-card">
+                <i class='bx bx-refresh'></i>
+                <div>
+                    <h4>Buyer Protection</h4>
+                    <p id="trustWarrantyText">7-Day Check &amp; Replacement Warranty</p>
+                </div>
+            </div>
+            <div class="trust-pill-card">
+                <i class='bx bx-lock-alt'></i>
+                <div>
+                    <h4>Z++ Verified Checkout</h4>
+                    <p>Official Courier CN Tracking</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- === 3. DYNAMIC CATEGORIES SHOWCASE === -->
+        <section class="store-section" id="home-categories">
+            <div class="section-head">
+                <span class="section-kicker">SHOP BY DEPARTMENT</span>
+                <h2>Explore Categories</h2>
+            </div>
+
+            <div class="categories-grid" id="homeCategoriesGrid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));"></div>
+        </section>
+
+        <!-- === 4. LIVE AVAILABLE FEATURED PRODUCTS (WITH VARIANT PILLS) === -->
+        <section class="store-section" id="home-featured" style="padding-top: 10px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:28px;">
+                <div class="section-head" style="text-align:left; margin-bottom:0;">
+                    <span class="section-kicker">IN-STOCK LINEUP</span>
+                    <h2>Available Arrivals</h2>
+                </div>
+                <a href="products.html" style="display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:999px; background:#000; color:#fff; text-decoration:none; font-size:13px; font-weight:600;">
+                    <span>View All Products</span>
+                    <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+
+            <div class="products-grid" id="homeProductsGrid"></div>
+        </section>
+
+        <!-- === 5. PROMO & BUNDLE CALLOUT === -->
+        <section class="store-section" style="padding-top: 10px;">
+            <div class="offer-banner">
+                <div class="offer-text">
+                    <span class="offer-pill">PROMO &amp; BUNDLE DEALS</span>
+                    <h2>Apply Active Store Coupons at Checkout</h2>
+                    <p>Combine multiple editions or colors in a single order or use active Admin promo codes for instant PKR discounts across Pakistan.</p>
+                </div>
+                <div class="offer-cta">
+                    <a href="offers.html" class="btn-primary">View Active Offers</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="store-footer"></footer>
+
+    <script src="physics.js"></script>
+    <script src="store-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const DEFAULT_CATEGORIES = [
+                { id: 'smartphones', name: 'Smartphones', subtitle: 'Flagships & 5G Phones', icon: 'bx-mobile' },
+                { id: 'consoles', name: 'Gaming Consoles', subtitle: 'PS5, Slim & Pro', icon: 'bx-joystick' },
+                { id: 'gaming-mice', name: 'Gaming Mice', subtitle: 'Optical & Drag-Click', icon: 'bx-mouse' },
+                { id: 'keyboards', name: 'Keyboards', subtitle: 'Mechanical & RGB', icon: 'bxs-keyboard' },
+                { id: 'audio', name: 'Headsets & Audio', subtitle: '7.1 Surround Sound', icon: 'bx-headphone' },
+                { id: 'pc-accessories', name: 'PC Accessories', subtitle: 'Pads, Stands & Hubs', icon: 'bx-desktop' }
+            ];
+
+            const { escapeHTML, getAvailableInventory, getProductTotalStock, getCategories, normalizeImgPath, addToCart, openProductQuickView } = window.KhareedoStore;
+
+            function shuffleArray(arr) {
+                const copy = [...arr];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
+
+            let heroSlides = [];
+            let heroIndex = 0;
+            let heroTimer = null;
+
+            function renderHeroSlide(idx) {
+                const badgeEl = document.getElementById('heroSlideBrandBadge');
+                const imgEl = document.getElementById('heroSlideImg');
+                const titleEl = document.getElementById('heroSlideTitle');
+                const subEl = document.getElementById('heroSlideSub');
+                const buyBtn = document.getElementById('heroSlideBuyBtn');
+                const dotsWrap = document.getElementById('heroSliderDots');
+
+                if (heroSlides.length === 0) {
+                    if (badgeEl) badgeEl.textContent = 'RESTOCKING';
+                    if (imgEl) imgEl.src = 'Assets/bloodyA70.jpg';
+                    if (titleEl) titleEl.textContent = 'New Inventory Arriving Soon';
+                    if (subEl) subEl.textContent = 'Check back shortly or browse categories';
+                    if (buyBtn) {
+                        buyBtn.textContent = 'Browse';
+                        buyBtn.href = 'products.html';
+                    }
+                    if (dotsWrap) dotsWrap.innerHTML = '';
+                    return;
+                }
+
+                heroIndex = (idx + heroSlides.length) % heroSlides.length;
+                const item = heroSlides[heroIndex];
+                const brand = String(item.brand || 'KHAREEDO OFFICIAL').toUpperCase();
+                const totalStock = getProductTotalStock(item);
+                const sku = item.sku || item.id || 'KPK-ITEM';
+                const hasVars = Array.isArray(item.variants) && item.variants.length > 0;
+                const firstInStockVar = hasVars ? item.variants.find(v => (Number(v.stock) || 0) > 0) : null;
+                const displayPrice = firstInStockVar ? Number(firstInStockVar.price) : (Number(item.price) || 0);
+
+                if (badgeEl) badgeEl.textContent = `${brand} • ${totalStock} IN STOCK`;
+                if (imgEl) {
+                    imgEl.src = normalizeImgPath(firstInStockVar?.img || item.img);
+                    imgEl.alt = item.name;
+                    imgEl.onerror = () => { imgEl.src = 'Assets/bloodyA70.jpg'; };
+                }
+                if (titleEl) titleEl.textContent = item.name;
+                if (subEl) {
+                    subEl.textContent = hasVars
+                        ? `${item.variants.length} Editions/Colors Available • SKU: ${sku}`
+                        : `SKU: ${sku} • Ready for Express Dispatch`;
+                }
+                if (buyBtn) {
+                    buyBtn.textContent = `PKR ${displayPrice.toLocaleString()}/-`;
+                    buyBtn.href = `Orders/orders.html?sku=${encodeURIComponent(sku)}`;
+                }
+
+                if (dotsWrap) {
+                    dotsWrap.innerHTML = heroSlides.map((_, i) =>
+                        `<button type="button" class="slider-dot ${i === heroIndex ? 'active' : ''}" data-hdot="${i}" aria-label="Slide ${i + 1}"></button>`
+                    ).join('');
+                    dotsWrap.querySelectorAll('.slider-dot').forEach(d => {
+                        d.addEventListener('click', () => {
+                            renderHeroSlide(Number(d.dataset.hdot));
+                            restartHeroAutoSlide();
+                        });
+                    });
+                }
+            }
+
+            function restartHeroAutoSlide() {
+                clearInterval(heroTimer);
+                if (heroSlides.length > 1) {
+                    heroTimer = setInterval(() => renderHeroSlide(heroIndex + 1), 3000);
+                }
+            }
+
+            function initHeroSlider() {
+                heroSlides = shuffleArray(getAvailableInventory());
+                renderHeroSlide(0);
+                restartHeroAutoSlide();
+            }
+
+            document.getElementById('heroSlidePrev')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                renderHeroSlide(heroIndex - 1);
+                restartHeroAutoSlide();
+            });
+            document.getElementById('heroSlideNext')?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                renderHeroSlide(heroIndex + 1);
+                restartHeroAutoSlide();
+            });
+            document.getElementById('heroSlideStage')?.addEventListener('click', (e) => {
+                if (e.target.closest('.slider-nav-btn')) return;
+                if (heroSlides[heroIndex]) openProductQuickView(heroSlides[heroIndex]);
+            });
+            const heroSliderBox = document.getElementById('heroProductSlider');
+            heroSliderBox?.addEventListener('mouseenter', () => clearInterval(heroTimer));
+            heroSliderBox?.addEventListener('mouseleave', restartHeroAutoSlide);
+
+            function renderHomeCategories() {
+                const grid = document.getElementById('homeCategoriesGrid');
+                if (!grid) return;
+                const stored = getCategories();
+                const cats = stored.length > 0 ? stored : DEFAULT_CATEGORIES;
+
+                grid.innerHTML = cats.map(cat => `
+                    <a href="products.html?category=${encodeURIComponent(cat.id)}" class="category-card" style="text-decoration:none;">
+                        <i class='bx ${escapeHTML(cat.icon || 'bx-shopping-bag')}'></i>
+                        <h3>${escapeHTML(cat.name)}</h3>
+                        <span>${escapeHTML(cat.subtitle || 'Browse Items')}</span>
+                    </a>
+                `).join('');
+            }
+
+            function renderHomeFeaturedProducts() {
+                const grid = document.getElementById('homeProductsGrid');
+                if (!grid) return;
+
+                const items = getAvailableInventory().slice(0, 6);
+
+                if (items.length === 0) {
+                    grid.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 18px;">
+                            <i class='bx bx-package' style="font-size: 38px; color: #777; margin-bottom: 10px;"></i>
+                            <h3 style="margin-bottom: 6px;">No Active Stock Available Right Now</h3>
+                            <p style="color: #666; font-size: 14px;">New products added in the Admin Panel will appear here automatically.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = items.map((item, idx) => {
+                    const totalStock = getProductTotalStock(item);
+                    const hasVars = Array.isArray(item.variants) && item.variants.length > 0;
+                    const defaultVarIdx = hasVars ? Math.max(0, item.variants.findIndex(v => (Number(v.stock) || 0) > 0)) : -1;
+                    const activeVar = hasVars ? item.variants[defaultVarIdx] : null;
+
+                    const price = activeVar ? (Number(activeVar.price) || Number(item.price) || 0) : (Number(item.price) || 0);
+                    const imgSrc = normalizeImgPath(activeVar?.img || item.img);
+                    const brand = String(item.brand || 'KHAREEDO OFFICIAL').toUpperCase();
+                    const sku = item.sku || item.id || 'KPK-ITEM';
+                    const tagText = totalStock <= 5 ? `ONLY ${totalStock} LEFT` : 'IN STOCK';
+                    const buyUrl = activeVar
+                        ? `Orders/orders.html?sku=${encodeURIComponent(sku)}&variant=${encodeURIComponent(activeVar.name)}`
+                        : `Orders/orders.html?sku=${encodeURIComponent(sku)}`;
+
+                    const variantPillsHtml = hasVars
+                        ? `<div class="card-variant-pills" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
+                            ${item.variants.map((v, vIdx) => `
+                                <button type="button" class="card-var-btn" data-home-idx="${idx}" data-vidx="${vIdx}" style="padding:3px 8px; border-radius:6px; font-size:11px; font-weight:600; cursor:pointer; border:1px solid ${vIdx === defaultVarIdx ? '#000' : 'rgba(0,0,0,0.16)'}; background:${vIdx === defaultVarIdx ? '#000' : '#FAF9F6'}; color:${vIdx === defaultVarIdx ? '#fff' : '#111'};">
+                                    ${escapeHTML(v.name)}
+                                </button>
+                            `).join('')}
+                           </div>`
+                        : '';
+
+                    return `
+                        <article class="product-card" data-home-idx="${idx}" data-selected-vidx="${defaultVarIdx}">
+                            <div class="product-img-box qv-trigger" data-home-idx="${idx}">
+                                <span class="product-tag">${escapeHTML(tagText)}</span>
+                                <img class="card-main-img" src="${escapeHTML(imgSrc)}" alt="${escapeHTML(item.name)}" onerror="this.src='Assets/bloodyA70.jpg'">
+                                <span class="quickview-hint-pill"><i class='bx bx-zoom-in'></i> Quick View</span>
+                            </div>
+                            <div class="product-info">
+                                <div>
+                                    <span style="display:inline-block; background:#000; color:#fff; font-size:10px; font-weight:700; padding:2px 7px; border-radius:4px; letter-spacing:0.7px; margin-right:5px;">${escapeHTML(brand)}</span>
+                                    <span class="product-cat">SKU: ${escapeHTML(sku)}</span>
+                                </div>
+                                <h3 class="qv-trigger" data-home-idx="${idx}">${escapeHTML(item.name)}</h3>
+                                ${variantPillsHtml}
+                                <p class="product-spec">${escapeHTML(item.specs || `Ready to Ship (${totalStock} units available)`)}</p>
+                                <div class="product-price-bar">
+                                    <span class="p-price card-live-price">PKR ${price.toLocaleString()}/-</span>
+                                    <span class="p-ship">Nationwide Delivery</span>
+                                </div>
+                                <div class="product-card-actions">
+                                    <a href="${buyUrl}" class="p-buy-btn card-buy-link">Buy Now</a>
+                                    <button type="button" class="p-cart-btn home-add-cart" data-home-idx="${idx}" aria-label="Add to Cart">
+                                        <i class='bx bx-cart-add'></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                // Interactive Edition / Color Switching directly on the Card
+                grid.querySelectorAll('.card-var-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const pIdx = Number(btn.dataset.homeIdx);
+                        const vIdx = Number(btn.dataset.vidx);
+                        const prod = items[pIdx];
+                        const variant = prod?.variants?.[vIdx];
+                        if (!variant) return;
+
+                        const card = btn.closest('.product-card');
+                        card.dataset.selectedVidx = String(vIdx);
+                        card.querySelector('.card-main-img').src = normalizeImgPath(variant.img || prod.img);
+                        card.querySelector('.card-live-price').textContent = `PKR ${Number(variant.price).toLocaleString()}/-`;
+                        card.querySelector('.card-buy-link').href = `Orders/orders.html?sku=${encodeURIComponent(prod.sku)}&variant=${encodeURIComponent(variant.name)}`;
+
+                        card.querySelectorAll('.card-var-btn').forEach((b, idx) => {
+                            const active = idx === vIdx;
+                            b.style.background = active ? '#000' : '#FAF9F6';
+                            b.style.color = active ? '#fff' : '#111';
+                            b.style.borderColor = active ? '#000' : 'rgba(0,0,0,0.16)';
+                        });
+                    });
+                });
+
+                grid.querySelectorAll('.qv-trigger').forEach(el => {
+                    el.addEventListener('click', () => {
+                        const prod = items[Number(el.dataset.homeIdx)];
+                        openProductQuickView(prod);
+                    });
+                });
+
+                grid.querySelectorAll('.home-add-cart').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const pIdx = Number(btn.dataset.homeIdx);
+                        const prod = items[pIdx];
+                        if (!prod) return;
+                        const card = btn.closest('.product-card');
+                        const vIdx = Number(card?.dataset.selectedVidx ?? -1);
+                        const chosenVar = vIdx >= 0 ? prod.variants?.[vIdx] : null;
+
+                        addToCart({
+                            id: prod.id || prod.sku,
+                            sku: prod.sku,
+                            title: prod.name,
+                            variant: chosenVar ? chosenVar.name : 'Standard',
+                            price: chosenVar ? Number(chosenVar.price) : (Number(prod.price) || 0),
+                            img: normalizeImgPath(chosenVar?.img || prod.img),
+                            qty: 1
+                        });
+                    });
+                });
+            }
+
+            initHeroSlider();
+            renderHomeCategories();
+            renderHomeFeaturedProducts();
+
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'khareedo_categories') renderHomeCategories();
+                if (e.key === 'khareedo_inventory') {
+                    initHeroSlider();
+                    renderHomeFeaturedProducts();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

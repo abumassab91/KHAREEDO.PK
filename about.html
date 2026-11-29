@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Khareedo.pk - Verified Original Hardware & Tech Storefront">
+    <title>About Us | Khareedo.pk</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css.css">
+</head>
+
+<body>
+
+    <canvas id="bg-particles"></canvas>
+
+    <div class="store-announcement-bar" id="storeAnnouncementBar">
+        Free Nationwide Delivery Across Pakistan • 100% Original Sealed Gear
+    </div>
+
+    <header class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">
+                <h1>Khareedo<span>.pk</span></h1>
+            </a>
+        </div>
+
+        <nav class="nav-center">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="index.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-home-alt'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-store-alt'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Products</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="offers.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bxs-hot'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Offers</span>
+                    </a>
+                </li>
+                <li class="nav-item active-page">
+                    <a href="about.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-info-circle'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">About Us</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-support'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Contact</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="javascript:void(0)" id="search-btn">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-search'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Search</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="javascript:void(0)" id="cart-btn">
+                        <span class="nav-top-bar"></span>
+                        <div class="cart-icon-wrap">
+                            <i class='bx bx-cart'></i>
+                            <span class="cart-badge" id="cart-count">0</span>
+                        </div>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Cart</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="search-dropdown" id="search-dropdown">
+        <form action="products.html" method="get" class="search-box">
+            <input type="search" name="search" id="search-input" placeholder="Search brands, products, categories, SKU...">
+            <button type="submit">Search</button>
+            <button type="button" id="close-search" class="close-btn"><i class='bx bx-x'></i></button>
+        </form>
+    </div>
+
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button type="button" id="close-cart" class="close-btn"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="cart-body" id="cart-body">
+            <p class="empty-cart-msg">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer hidden" id="cart-footer">
+            <div class="cart-subtotal-row">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">PKR 0/-</strong>
+            </div>
+            <p class="cart-delivery-note" id="cartDeliveryNote">3 se 4 working days Delivery Included</p>
+            <a href="Orders/orders.html?checkout=cart" class="cart-checkout-btn">Proceed to Order</a>
+        </div>
+    </aside>
+
+    <main>
+        <section class="store-section">
+            <div class="about-grid">
+                <div class="about-main">
+                    <span class="section-kicker">ABOUT KHAREEDO.PK</span>
+                    <h2>Authentic Hardware &amp; Zero-Compromise Buyer Trust</h2>
+                    <p>Khareedo.pk was built to solve the biggest problem in Pakistani online shopping: unverified replicas and unaccountable shipping. Every product listed in our live catalog is physically inspected, sealed, and dispatched through tracked courier services across Pakistan.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="mini-stat">
+                        <strong>100%</strong>
+                        <span>Original Sealed</span>
+                    </div>
+                    <div class="mini-stat">
+                        <strong>3-4 Days</strong>
+                        <span>Express Delivery</span>
+                    </div>
+                    <div class="mini-stat">
+                        <strong>Z++</strong>
+                        <span>Verified Orders</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="store-footer"></footer>
+
+    <script src="physics.js"></script>
+    <script src="store-core.js"></script>
+</body>
+
+</html>

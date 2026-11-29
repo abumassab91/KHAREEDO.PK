@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order-Verified Customer Support | Khareedo.pk">
+    <title>Order-Verified Support | Khareedo.pk</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css.css">
+</head>
+
+<body>
+
+    <canvas id="bg-particles"></canvas>
+
+    <div class="store-announcement-bar" id="storeAnnouncementBar">
+        Free Nationwide Delivery Across Pakistan • 100% Original Sealed Gear
+    </div>
+
+    <header class="navbar">
+        <div class="nav-logo">
+            <a href="index.html">
+                <h1>Khareedo<span>.pk</span></h1>
+            </a>
+        </div>
+
+        <nav class="nav-center">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="index.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-home-alt'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="products.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-store-alt'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Products</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="offers.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bxs-hot'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Offers</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-info-circle'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">About Us</span>
+                    </a>
+                </li>
+                <li class="nav-item active-page">
+                    <a href="contact.html">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-support'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Contact</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-right">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="javascript:void(0)" id="search-btn">
+                        <span class="nav-top-bar"></span>
+                        <i class='bx bx-search'></i>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Search</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="javascript:void(0)" id="cart-btn">
+                        <span class="nav-top-bar"></span>
+                        <div class="cart-icon-wrap">
+                            <i class='bx bx-cart'></i>
+                            <span class="cart-badge" id="cart-count">0</span>
+                        </div>
+                        <span class="nav-beam"></span>
+                        <span class="nav-text">Cart</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="search-dropdown" id="search-dropdown">
+        <form action="products.html" method="get" class="search-box">
+            <input type="search" name="search" id="search-input" placeholder="Search brands, products, categories, SKU...">
+            <button type="submit">Search</button>
+            <button type="button" id="close-search" class="close-btn"><i class='bx bx-x'></i></button>
+        </form>
+    </div>
+
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button type="button" id="close-cart" class="close-btn"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="cart-body" id="cart-body">
+            <p class="empty-cart-msg">Your cart is currently empty.</p>
+        </div>
+        <div class="cart-footer hidden" id="cart-footer">
+            <div class="cart-subtotal-row">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">PKR 0/-</strong>
+            </div>
+            <p class="cart-delivery-note" id="cartDeliveryNote">3 se 4 working days Delivery Included</p>
+            <a href="Orders/orders.html?checkout=cart" class="cart-checkout-btn">Proceed to Order</a>
+        </div>
+    </aside>
+
+    <main>
+        <section class="store-section">
+            <div class="contact-card">
+                <div class="contact-info">
+                    <span class="section-kicker">Z++ ORDER-VERIFIED SUPPORT</span>
+                    <h2>Direct Support for Verified Buyers</h2>
+                    <p>To prevent spam and protect customer privacy, only buyers with a valid <strong>Khareedo.pk Order ID (KPK-XXXXXX)</strong> and matching phone number can submit direct tickets to our Admin Desk.</p>
+                    <div class="contact-details">
+                        <span><i class='bx bx-shield-check'></i> Requires valid Order ID + Registered Phone</span>
+                        <span><i class='bx bx-bot'></i> General questions? Use the "Ask Store Assistant" button at bottom-right</span>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="verifiedContactForm">
+                    <input type="text" id="supportOrderId" placeholder="Order ID (e.g. KPK-123456) *" required style="text-transform:uppercase;">
+                    <input type="tel" id="supportPhone" placeholder="Registered Phone Number (03XX-XXXXXXX) *" required>
+                    <input type="text" id="supportTopic" placeholder="Subject (e.g. Tracking Update, Address Change) *" maxlength="80" required>
+                    <textarea id="supportMessage" rows="4" placeholder="Write your message for the Admin team..." maxlength="500" required></textarea>
+                    <button type="submit">Verify Order &amp; Send Message</button>
+                    <p id="supportFeedback" style="font-size:13px; font-weight:600;"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="store-footer"></footer>
+
+    <script src="physics.js"></script>
+    <script src="store-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('verifiedContactForm');
+            const feedback = document.getElementById('supportFeedback');
+
+            form?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const orderId = document.getElementById('supportOrderId').value.trim().toUpperCase();
+                const phone = document.getElementById('supportPhone').value.trim().replace(/[^0-9]/g, '');
+                const topic = document.getElementById('supportTopic').value.trim();
+                const message = document.getElementById('supportMessage').value.trim();
+
+                let orders = [];
+                try {
+                    orders = JSON.parse(localStorage.getItem('khareedo_orders')) || [];
+                } catch {}
+
+                const matchedOrder = orders.find(o => {
+                    const oId = String(o.id || o.orderId || '').toUpperCase();
+                    const oPhone = String(o.customerPhone || o.phone || '').replace(/[^0-9]/g, '');
+                    return oId === orderId && phone.length >= 10 && oPhone.endsWith(phone.slice(-10));
+                });
+
+                if (!matchedOrder) {
+                    feedback.style.color = '#d92d20';
+                    feedback.textContent = 'Verification Failed: Order ID and Phone Number do not match any placed order.';
+                    return;
+                }
+
+                const msgs = JSON.parse(localStorage.getItem('khareedo_messages')) || [];
+                msgs.unshift({
+                    id: 'MSG-' + Date.now(),
+                    orderId: matchedOrder.id || orderId,
+                    orderStatus: matchedOrder.status || 'Verified Buyer',
+                    customerName: matchedOrder.customerName || 'Customer',
+                    customerPhone: matchedOrder.customerPhone || phone,
+                    topic,
+                    message,
+                    date: new Date().toLocaleString('en-PK', { dateStyle: 'medium', timeStyle: 'short' })
+                });
+                localStorage.setItem('khareedo_messages', JSON.stringify(msgs));
+
+                feedback.style.color = '#027a48';
+                feedback.textContent = `Order ${orderId} verified! Your message has been sent directly to the Admin Panel.`;
+                form.reset();
+            });
+        });
+    </script>
+</body>
+
+</html>

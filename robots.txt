@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /Admin/
+Disallow: /Orders/
+
+Sitemap: https://khareedo.pk/sitemap.xml
