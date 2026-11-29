@@ -537,7 +537,7 @@
                 const resetBtn = document.getElementById('resetFiltersBtn');
                 if (!grid) return;
 
-                syncSearchEngineCatalog(searchQuery);
+                if (typeof syncSearchEngineCatalog === 'function') syncSearchEngineCatalog(searchQuery);
 
                 const inStockInventory = getAvailableInventory();
                 const fullInventory = getInventory();
